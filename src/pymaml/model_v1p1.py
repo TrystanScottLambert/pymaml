@@ -12,8 +12,8 @@ from __future__ import annotations
 from datetime import date as date_aliased
 from typing import Any, Dict, List, Optional, Union
 
-from pydantic import BaseModel, Field, field_validator, model_validator
 from astropy.io.votable.ucd import check_ucd
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .date_funcs import today
 
@@ -59,9 +59,9 @@ class QCEntry(BaseModel):
     Quality Control field that allows for min/max checks during data validation.
     """
 
-    min: Optional[Union[float, str]] = None
-    max: Optional[Union[float, str]] = None
-    miss: Optional[Union[float, str]] = None
+    min: Optional[Union[float, str, int]] = None
+    max: Optional[Union[float, str, int]] = None
+    miss: Optional[Union[float, str, int]] = None
 
 
 class FieldEntry(BaseModel):
